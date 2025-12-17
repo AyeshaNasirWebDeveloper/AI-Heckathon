@@ -1,55 +1,87 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: 0.0.0 -> 1.0.0 (MAJOR: Initial constitution definition)
+Modified principles: None (all new)
+Added sections: Purpose, Standards, Constraints, Success Criteria
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md: ⚠ pending
+  - .specify/templates/spec-template.md: ⚠ pending
+  - .specify/templates/tasks-template.md: ⚠ pending
+  - .specify/templates/commands/sp.constitution.md: ✅ updated
+  - .specify/templates/commands/sp.phr.md: ⚠ pending
+  - .specify/templates/commands/sp.plan.md: ⚠ pending
+  - .specify/templates/commands/sp.specify.md: ⚠ pending
+  - .specify/templates/commands/sp.tasks.md: ⚠ pending
+Follow-up TODOs:
+  - TODO(RATIFICATION_DATE): Determine original ratification date.
+  - TODO(SUCCESS_CRITERIA_TRUNCATED): Complete the success criteria.
+-->
+# AI-native Robotics Book with RAG, Personalization, and Multilingual Support Constitution
+
+## Purpose
+Create a spec-driven, AI-authored robotics book using Docusaurus, Claude Code, and Spec-Kit Plus, deployed on GitHub Pages.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-first Chapter and Module Development
+Every chapter and module MUST be developed spec-first. Content creation MUST be driven by a detailed specification.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Claude Code as Primary Authoring Agent
+Claude Code MUST be the primary authoring agent for generating book content.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Verifiable Content Traceable to Specs
+All content produced MUST be verifiable and directly traceable back to its corresponding specification.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. RAG-based Chatbot Answers Strictly from Book Content
+The RAG-based chatbot MUST provide answers strictly from the book's content, preventing hallucinations.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. User-aware Personalization
+The book MUST support user-aware personalization based on the user's signup background.
 
-### [PRINCIPLE_6_NAME]
+### VI. Chapter-level Personalization and Urdu Translation
+The system MUST provide chapter-level personalization and support Urdu translation for book content.
 
+### VII. Reusable Intelligence via Claude Subagents and Skills
+The system MUST leverage Claude subagents and skills to create reusable intelligence for content generation and other tasks.
 
-[PRINCIPLE__DESCRIPTION]
+## Standards
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Module and Chapter Definition
+Each module MUST be defined by a spec, and each chapter MUST be linked to a spec section.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### RAG Query Support
+The RAG system MUST support “selected text only” queries.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Chatbot Accuracy
+The chatbot MUST NOT produce hallucinated answers.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Versioned Governance
+The book's evolution MUST follow versioned governance.
+
+## Constraints
+
+### Platform
+The book MUST be built with Docusaurus and hosted on GitHub Pages.
+
+### Backend and Database
+The backend MUST use FastAPI. The vector database MUST be Qdrant Cloud (free tier).
+
+### Authentication
+Authentication MUST be implemented using `better-auth`.
+
+## Success Criteria
+
+### Book Rendering
+The book MUST render correctly on GitHub Pages.
+
+### RAG Chatbot Accuracy
+The RAG chatbot MUST provide answers only from the book content.
+
+### User Personalization
+Logged-in users can TODO(SUCCESS_CRITERIA_TRUNCATED): Complete the success criteria.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This Constitution supersedes all other practices and guidelines within the project. Amendments require clear documentation, formal approval, and a defined migration plan for affected components.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last Amended**: 2025-12-17

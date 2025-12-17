@@ -1,0 +1,48 @@
+name: Backend CI
+
+on:
+  push:
+    branches:
+      - main
+      - 002-ai-robotics-book
+    paths:
+      - 'backend/**'
+  pull_request:
+    branches:
+      - main
+      - 002-ai-robotics-book
+    paths:
+      - 'backend/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m venv venv
+        source venv/bin/activate
+        pip install -r backend/requirements.txt
+        pip install pytest pytest-cov
+
+    - name: Run tests
+      run: |
+        source venv/bin/activate
+        pytest backend/tests/
+
+    # - name: Build Docker image (Placeholder for deployment)
+    #   run: |
+    #     echo "Docker build step here"
+
+    # - name: Deploy (Placeholder for deployment)
+    #   run: |
+    #     echo "Deployment step here"

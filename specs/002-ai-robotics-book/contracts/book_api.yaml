@@ -1,0 +1,423 @@
+openapi: 3.0.0
+info:
+  title: AI Robotics Book API
+  version: 1.0.0
+paths:
+  /books:
+    get:
+      summary: Get all books
+      responses:
+        '200':
+          description: A list of books
+    post:
+      summary: Create a new book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookCreate'
+      responses:
+        '201':
+          description: Book created successfully
+  /books/{book_id}:
+    get:
+      summary: Get a specific book
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single book
+    put:
+      summary: Update a book
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookUpdate'
+      responses:
+        '200':
+          description: Book updated successfully
+    delete:
+      summary: Delete a book
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Book deleted successfully
+  /books/{book_id}/chapters:
+    get:
+      summary: Get chapters for a book
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of chapters
+    post:
+      summary: Create a new chapter in a book
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChapterCreate'
+      responses:
+        '201':
+          description: Chapter created successfully
+  /books/{book_id}/chapters/{chapter_id}:
+    get:
+      summary: Get a specific chapter
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single chapter
+    put:
+      summary: Update a chapter
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChapterUpdate'
+      responses:
+        '200':
+          description: Chapter updated successfully
+    delete:
+      summary: Delete a chapter
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Chapter deleted successfully
+  /chapters/{chapter_id}/sections:
+    get:
+      summary: Get sections for a chapter
+      parameters:
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of sections
+    post:
+      summary: Create a new section in a chapter
+      parameters:
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SectionCreate'
+      responses:
+        '201':
+          description: Section created successfully
+  /chapters/{chapter_id}/sections/{section_id}:
+    get:
+      summary: Get a specific section
+      parameters:
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single section
+    put:
+      summary: Update a section
+      parameters:
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SectionUpdate'
+      responses:
+        '200':
+          description: Section updated successfully
+    delete:
+      summary: Delete a section
+      parameters:
+        - in: path
+          name: chapter_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Section deleted successfully
+  /sections/{section_id}/code-examples:
+    get:
+      summary: Get code examples for a section
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of code examples
+    post:
+      summary: Add a new code example to a section
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CodeExampleCreate'
+      responses:
+        '201':
+          description: Code example added successfully
+  /sections/{section_id}/code-examples/{example_id}:
+    get:
+      summary: Get a specific code example
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: example_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single code example
+    put:
+      summary: Update a code example
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: example_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CodeExampleUpdate'
+      responses:
+        '200':
+          description: Code example updated successfully
+    delete:
+      summary: Delete a code example
+      parameters:
+        - in: path
+          name: section_id
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: example_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Code example deleted successfully
+  /export/book/{book_id}:
+    post:
+      summary: Export book to various formats
+      parameters:
+        - in: path
+          name: book_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                format:
+                  type: string
+                  enum: [pdf, html, epub]
+                  description: Desired export format
+      responses:
+        '200':
+          description: Book exported successfully
+components:
+  schemas:
+    BookCreate:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+        authors:
+          type: array
+          items:
+            type: string
+        metadata:
+          type: object
+    BookUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        authors:
+          type: array
+          items:
+            type: string
+        metadata:
+          type: object
+    ChapterCreate:
+      type: object
+      required:
+        - title
+        - order
+      properties:
+        title:
+          type: string
+        order:
+          type: integer
+    ChapterUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        order:
+          type: integer
+    SectionCreate:
+      type: object
+      required:
+        - title
+        - order
+        - content
+      properties:
+        title:
+          type: string
+        order:
+          type: integer
+        content:
+          type: string
+    SectionUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        order:
+          type: integer
+        content:
+          type: string
+    CodeExampleCreate:
+      type: object
+      required:
+        - language
+        - code
+      properties:
+        language:
+          type: string
+        code:
+          type: string
+        description:
+          type: string
+    CodeExampleUpdate:
+      type: object
+      properties:
+        language:
+          type: string
+        code:
+          type: string
+        description:
+          type: string
